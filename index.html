@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>it3d: ShapeIt &amp; AnimIt</title>
-<meta name="claude:search" content="A one-page product website for two desktop 3D character tools: ShapeIt, which builds character bodies from a skeleton, and AnimIt, which rigs and animates 3D models. Dark studio-style page with feature cards for each app and a side-by-side comparison table.">
+<meta name="claude:search" content="A one-page website for two desktop 3D character tools: ShapeIt, a sculpting application that starts from a base mesh built out of body parts, and AnimIt, which rigs and animates 3D models. Dark studio style with a screenshot slideshow of each workflow, feature cards and a comparison table.">
 <style>
   :root {
     --bg: #14161b;
@@ -56,6 +56,18 @@
   .card h3 { margin: 0 0 8px; font-size: 17px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
+  h3.wf { margin: 0 0 12px; font-size: 20px; }
+  .show { margin-bottom: 40px; }
+  .show button { font: inherit; font-size: 15px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+  .show button:hover { color: var(--text); }
+  .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  #shapeit [aria-current] { color: var(--text); border-color: var(--shape); }
+  #animit [aria-current] { color: var(--text); border-color: var(--anim); }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { color: var(--muted); margin: 10px 0; }
+  .pager { display: flex; gap: 8px; justify-content: flex-end; }
+
   .compare { padding: 56px 0 72px; border-top: 1px solid var(--line); }
   .compare h2 { font-size: 28px; margin: 0 0 20px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -91,52 +103,61 @@
 <main>
   <div class="wrap hero">
     <h1>Two desktop tools for 3D characters, from shape to motion</h1>
-    <p>ShapeIt builds a character's body from a skeleton. AnimIt takes a 3D model, rigs it and animates it.
+    <p>ShapeIt is for shaping and sculpting a character. AnimIt takes a 3D model, rigs it and animates it.
        You can use them together or on their own.</p>
     <div class="flow">
-      <span class="s">ShapeIt: build the body</span> →
-      <span>export the mesh and skeleton</span> →
+      <span class="s">ShapeIt: shape and sculpt</span> →
+      <span>export the mesh</span> →
       <span class="a">AnimIt: rig, skin and animate</span>
     </div>
   </div>
 
   <section class="app" id="shapeit">
     <div class="wrap">
-      <div class="tag">Character modelling</div>
+      <div class="tag">Sculpting</div>
       <h2>ShapeIt</h2>
-      <p>ShapeIt makes base meshes for characters. You start from a skeleton and add flesh to its bones.
-         Choose a character type, then adjust the bones, their cross-sections, the hands and feet,
-         and the detail shapes. ShapeIt builds a smooth, single-piece mesh from them.</p>
+      <p>ShapeIt is a sculpting application for characters. Instead of starting from a ball or a cube,
+         you block out the body from separate parts, merge them into one mesh and sculpt from there.
+         The sculpting tools are still in development.</p>
+
+      <h3 class="wf">Workflow</h3>
+      <div class="show" data-app="ShapeIt">
+        <ol class="steps">
+          <li><button type="button" aria-current="step">1. Pick a character</button></li>
+          <li><button type="button">2. Shape the parts</button></li>
+          <li><button type="button">3. Merge</button></li>
+        </ol>
+        <figure>
+          <a href="img/shapeit-1.jpg"><img src="img/shapeit-1.jpg" width="1600" height="1000" alt="ShapeIt New Character window with body types and creatures"></a>
+          <figcaption>Start from a body type such as Heroic, Athletic or Slender, or from a creature: quadruped, bird, dragon or fish.</figcaption>
+        </figure>
+        <figure hidden>
+          <a href="img/shapeit-2.jpg"><img src="img/shapeit-2.jpg" width="1600" height="1000" alt="A character built from colour-coded body parts, with the control points of the belly selected"></a>
+          <figcaption>Each body part is separate and colour coded. Swap its shape, drag its control points, or move joints to change proportions.</figcaption>
+        </figure>
+        <figure hidden>
+          <a href="img/shapeit-3.jpg"><img src="img/shapeit-3.jpg" width="1600" height="1000" alt="The same character merged into one smooth mesh"></a>
+          <figcaption>Merge the parts into a single mesh, ready for sculpting and export.</figcaption>
+        </figure>
+        <div class="pager"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></div>
+      </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Character templates</h3>
-          <p>Realistic and stylized humans, child, quadruped, bird, dragon, fish, snake, spider, centaur,
-             or a blank single bone to grow from. Human types come in Male, Female, Heroic, Chubby and Stylized builds.</p>
+          <h3>Body parts, not primitives</h3>
+          <p>Head, chest, belly, hips and limbs are separate parts with a few control points each, so big shapes are quick to adjust.</p>
         </div>
         <div class="card">
-          <h3>Bones with flesh rings</h3>
-          <p>Each bone carries cross-section rings you can size and shape, from round to boxy and from pointed to flat.
-             Add joints, extrude new bones (<b>E</b>) and keep both sides in step with X-Mirror.</p>
+          <h3>Proportions</h3>
+          <p>Drag joints to lengthen or move limbs and the parts follow. X-Mirror keeps both sides the same.</p>
         </div>
         <div class="card">
-          <h3>Hands &amp; feet designs</h3>
-          <p>Design hands and feet separately and snap them onto wrists and ankles. Hand designs: human, slender, cartoon,
-             mitten, claw and paw. Foot designs: human, simple, paw, hoof and talon.</p>
-        </div>
-        <div class="card">
-          <h3>Shapes that add or carve volume</h3>
-          <p>Shapes attached to bones add volume (muscles, pectorals, glutes, calves, nose, ears, brow, cheekbones, chin)
-             or cut it away (eye sockets).</p>
-        </div>
-        <div class="card">
-          <h3>Smooth mesh</h3>
-          <p>A quick tube preview while you edit, and a smooth single-piece version that blends the tubes and shapes into one surface.</p>
+          <h3>Add-on parts</h3>
+          <p>Add shoulders, breasts, kneecaps, traps, glutes and ears where the character needs them.</p>
         </div>
         <div class="card">
           <h3>Reference &amp; export</h3>
-          <p>A reference window for images and videos lined up with front, side and top views.
-             Exports to OBJ, or to GLB with the skeleton included.</p>
+          <p>A reference window for images and videos next to your model. Export the mesh as OBJ.</p>
         </div>
       </div>
     </div>
@@ -149,6 +170,33 @@
       <p>AnimIt turns a static 3D model into one you can animate. Import a model and choose a rig template.
          AnimIt fits the skeleton to the mesh for you. Then bind the skin and pose the character with direct,
          hands-on controls.</p>
+
+      <h3 class="wf">Workflow</h3>
+      <div class="show" data-app="AnimIt">
+        <ol class="steps">
+          <li><button type="button" aria-current="step">1. Import</button></li>
+          <li><button type="button">2. Rig</button></li>
+          <li><button type="button">3. Skin</button></li>
+          <li><button type="button">4. Animate</button></li>
+        </ol>
+        <figure>
+          <a href="img/animit-1.jpg"><img src="img/animit-1.jpg" width="1600" height="900" alt="AnimIt with an imported human model and its orientation check"></a>
+          <figcaption>Import a model. AnimIt checks the mesh and which way it faces.</figcaption>
+        </figure>
+        <figure hidden>
+          <a href="img/animit-2.jpg"><img src="img/animit-2.jpg" width="1600" height="900" alt="A skeleton of yellow joint dots fitted to the model"></a>
+          <figcaption>The skeleton is fitted to the mesh automatically. Drag any joint dot to correct it.</figcaption>
+        </figure>
+        <figure hidden>
+          <a href="img/animit-3.jpg"><img src="img/animit-3.jpg" width="1600" height="900" alt="Orange seam outlines splitting the model into coloured parts"></a>
+          <figcaption>Seam outlines split the skin between bones. Move them, or paint weights by hand.</figcaption>
+        </figure>
+        <figure hidden>
+          <a href="img/animit-4.jpg"><img src="img/animit-4.jpg" width="1600" height="900" alt="A posed model with a motion path and keyframes on the timeline"></a>
+          <figcaption>Drag the body to pose it, set keyframes on the timeline and check the motion paths.</figcaption>
+        </figure>
+        <div class="pager"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></div>
+      </div>
 
       <div class="grid">
         <div class="card">
@@ -190,10 +238,10 @@
       <h2>At a glance</h2>
       <table>
         <tr class="head"><th></th><th style="color:var(--shape)">ShapeIt</th><th style="color:var(--anim)">AnimIt</th></tr>
-        <tr><td>Purpose</td><td data-l="ShapeIt">Create a character's body</td><td data-l="AnimIt">Rig and animate an existing model</td></tr>
-        <tr><td>You start with</td><td data-l="ShapeIt">A character template or a single bone</td><td data-l="AnimIt">A 3D model file</td></tr>
-        <tr><td>Main work</td><td data-l="ShapeIt">Bones, flesh rings, hands &amp; feet, volumes</td><td data-l="AnimIt">Fitting the rig, seams &amp; weights, posing, keyframes</td></tr>
-        <tr><td>Output</td><td data-l="ShapeIt">OBJ, or GLB with skeleton</td><td data-l="AnimIt">Rigged FBX, Blender</td></tr>
+        <tr><td>Purpose</td><td data-l="ShapeIt">Shape and sculpt a character</td><td data-l="AnimIt">Rig and animate an existing model</td></tr>
+        <tr><td>You start with</td><td data-l="ShapeIt">A body type or creature preset</td><td data-l="AnimIt">A 3D model file</td></tr>
+        <tr><td>Main work</td><td data-l="ShapeIt">Body parts, proportions, merging, sculpting (in development)</td><td data-l="AnimIt">Fitting the rig, seams &amp; weights, posing, keyframes</td></tr>
+        <tr><td>Output</td><td data-l="ShapeIt">OBJ mesh</td><td data-l="AnimIt">Rigged FBX, Blender</td></tr>
       </table>
     </div>
   </section>
@@ -202,6 +250,21 @@
 <footer>
   <div class="wrap">it3d · ShapeIt &amp; AnimIt</div>
 </footer>
+
+<script>
+  for (const show of document.querySelectorAll('.show')) {
+    const figures = show.querySelectorAll('figure');
+    const tabs = show.querySelectorAll('.steps button');
+    let at = 0;
+    const go = (n) => {
+      at = (n + figures.length) % figures.length;
+      figures.forEach((f, i) => f.hidden = i !== at);
+      tabs.forEach((t, i) => i === at ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'));
+    };
+    tabs.forEach((t, i) => t.onclick = () => go(i));
+    for (const b of show.querySelectorAll('[data-d]')) b.onclick = () => go(at + Number(b.dataset.d));
+  }
+</script>
 
 </body>
 </html>
