@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShapeIt Documentation — it3d</title>
+<meta name="description" content="Complete user documentation for ShapeIt: modular NURBS character and creature blockout, Bezier tubes, 14 sculpting brushes, curves, stamps, 100M+ triangle multiresolution engine, layers, matcaps, and shortcuts.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docs-shape">
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="logo" href="index.html">
+        <span class="logo-dots" aria-hidden="true"><i class="d-shape"></i><i class="d-anim"></i></span>
+        it3d
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="active-shape" href="shapeit.html">ShapeIt Docs</a>
+        <a href="animit.html">AnimIt Docs</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="docs-hero shape">
+  <div class="wrap">
+    <span class="badge shape">ShapeIt Documentation</span>
+    <h1>Modular Blockout &amp; 100M+ Triangle Sculpting</h1>
+    <p>
+      ShapeIt combines a skeleton-driven, modular NURBS character builder with a high-resolution sculpting studio.
+      Block out stylized humans, creatures, primitives, and Bezier tubes, then sculpt separate parts or join them into a single multiresolution mesh.
+    </p>
+  </div>
+</section>
+
+<main class="wrap docs-layout">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">ShapeIt Guide</div>
+    <ul>
+      <li><a href="#workflow">1. Overview &amp; Workflow</a></li>
+      <li><a href="#scene">2. Starting a Scene</a></li>
+      <li><a href="#basemesh">3. Base Mesh &amp; Proportions</a></li>
+      <li><a href="#brushes">4. Sculpting &amp; Brushes</a></li>
+      <li><a href="#curves-stamps">5. Curves, Stamps &amp; Alphas</a></li>
+      <li><a href="#resolution">6. Resolution, Layers &amp; Engine</a></li>
+      <li><a href="#viewport">7. Viewport, Matcaps &amp; Reference</a></li>
+      <li><a href="#files-shortcuts">8. Files, Export &amp; Shortcuts</a></li>
+    </ul>
+  </aside>
+
+  <article class="docs-content">
+    <section id="workflow">
+      <h2>1. Overview &amp; Workflow</h2>
+      <p>
+        ShapeIt is organized around two connected stages at the top of the right-hand Inspector: <strong>Base Mesh</strong> and <strong>Sculpting</strong>.
+        The studio workspace includes a dockable <strong>Scene Outliner</strong> (left), <strong>Layers</strong> panel (bottom-left), central <strong>3D Viewport</strong> with top toolbar and 3D axis compass, bottom <strong>Sculpt Tools</strong> bar (when sculpting), and <strong>Inspector</strong> (right).
+      </p>
+      <ol>
+        <li><strong>Base Mesh:</strong> Pick a character or creature preset, or build a multi-element scene out of characters, primitives, and freehand Bezier tubes. Adjust proportions by dragging skeleton joints and shape individual parts with minimal 3D lattice cages.</li>
+        <li><strong>Sculpting:</strong> Click <strong>Start Sculpting</strong> (or the <strong>Sculpting</strong> tab) to convert every visible part into a welded sculpt mesh. Sculpt parts independently with Focus/Fade mode, or Voxel-Remesh and join them into one mesh while keeping sculpted detail as multiresolution levels.</li>
+        <li><strong>Round-Trip PoseCarry:</strong> Switch back to <strong>Base Mesh</strong> at any time—your sculpt stays on screen, and dragging skeleton joints, cage points, or part transforms carries your sculpted detail live (using a fast coarse stand-in for dense parts during drags and carrying in full on release).</li>
+        <li><strong>Save &amp; Export:</strong> Save native <code>.shapit</code> projects (with a compressed <code>.sculpt</code> binary sidecar when sculpted) and export <strong>OBJ</strong> or skinned <strong>GLB</strong>.</li>
+      </ol>
+      <div class="callout">
+        <strong>Note on naming &amp; files:</strong> The executable is <code>ShapIt.exe</code> and native scenes save as <code>.shapit</code> (legacy <code>.shapeit</code> files are also opened automatically).
+      </div>
+    </section>
+
+    <section id="scene">
+      <h2>2. Starting a Scene</h2>
+      <p>
+        Press <kbd>Ctrl+N</kbd> (or click <strong>New...</strong>) to open the <strong>New Character</strong> picker, or add multiple items side-by-side from the Scene Outliner using <strong>+ Prim</strong>, <strong>+ Char</strong>, and <strong>+ Tube</strong>.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-1.jpg">
+          <img src="img/shapeit-1.jpg" width="1600" height="1000" alt="ShapeIt New Character picker showing People presets, Creature presets, and Freehand Bezier Tubes">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>The New Character modal lets you start from 6 humanoid archetypes, 4 creature skeletons, or a Freehand Bezier Tube Canvas.</figcaption>
+      </figure>
+
+      <div class="doc-grid-2">
+        <div class="doc-card">
+          <h4>People Presets (6)</h4>
+          <p><strong>Heroic V-Shape</strong>, <strong>Heavy Chubby</strong>, <strong>Slender Female</strong>, <strong>Athletic Male</strong>, <strong>Heavy Brute</strong>, and <strong>Stylized Teen</strong>—all built in A-pose with 3-part fingers and 2-part thumbs.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Creature Presets (4)</h4>
+          <p><strong>Quadruped</strong>, <strong>Bird</strong>, <strong>Dragon</strong>, and <strong>Fish</strong>—built from the same modular NURBS parts mounted on dedicated animal skeletons with paws or talons.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Standalone Primitives</h4>
+          <p>Add <strong>Sphere</strong>, <strong>Box</strong>, <strong>Cylinder</strong>, or <strong>Capsule</strong> elements—each backed by a watertight NURBS part and editable lattice cage (1–6 segments per axis, roundness 0.15–1.0).</p>
+        </div>
+        <div class="doc-card">
+          <h4>Freehand Bezier Tubes (<kbd>T</kbd>)</h4>
+          <p>Click to place cubic Bezier nodes, <kbd>Shift+Click</kbd> to snap to <code>X = 0</code>, drag tangents, and resize with on-canvas width/taper handles. Choose <strong>Round</strong>, <strong>Oval</strong>, <strong>Box</strong>, or <strong>Diamond</strong> cross-sections with mirror clipping (0–25 cm) and twist.</p>
+        </div>
+      </div>
+
+      <p>
+        Every item in the Scene Outliner has its own visibility toggle, local X-Mirror, world Position/Rotation/Scale gizmos (<kbd>W</kbd>/<kbd>E</kbd>/<kbd>R</kbd>), <strong>Mirror across World X</strong> (live mirrored copy), and <strong>Flip X</strong>.
+      </p>
+    </section>
+
+    <section id="basemesh">
+      <h2>3. Base Mesh &amp; Proportions</h2>
+      <p>
+        Instead of pushing dense clay to fix anatomy, ShapeIt keeps each body part separate, color-coded, and driven by both a <strong>skeleton</strong> and a minimal <strong>lattice cage</strong>.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-2.jpg">
+          <img src="img/shapeit-2.jpg" width="1600" height="1000" alt="Athletic Male base mesh with Belly cage control points selected and skeleton joints visible">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Click any body part to show its blue lattice cage points. Drag joints to change proportions and every attached part follows automatically.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Lattice Cage Editing:</strong> Every part starts with 8 corner cage points. Drag blue points directly in the viewport (<kbd>Shift+Drag</kbd> scales an entire layer). Increase cage segments (1–6 wide, long, or deep) without altering the current shape, adjust <strong>Roundness</strong> (0.15–1.0), local <strong>Scale</strong>, and <strong>Offset</strong>, or click <strong>Reset cage</strong>.</li>
+        <li><strong>Per-Slot Shape Swapping:</strong> Swap individual part styles without disturbing the skeleton—for example, Chest (<em>Heroic Shield, Mannequin Pecs, Broad Block, Slender, Heavy Brute</em>) or Head (<em>Cone, Mannequin, Egg, Block</em>).</li>
+        <li><strong>Skeleton Proportions:</strong> Drag any joint directly in the viewport (hold <kbd>Alt</kbd> to move a joint alone without its children). Chest automatically spans the shoulders, Hips span the legs, and Palms track knuckle/thumb roots.</li>
+        <li><strong>Digilegs &amp; Grow Body Parts:</strong> Toggle <strong>Digilegs (Werewolf / Double-Knee)</strong> on humanoid legs, or select any joint and grow new parts: <strong>Arm (+ Fingers)</strong>, <strong>Leg</strong>, <strong>Digileg</strong>, <strong>Torso</strong>, <strong>Tail</strong>, <strong>Animal Ears</strong>, <strong>Animal Jaw</strong>, <strong>Wing</strong>, <strong>Head &amp; Neck</strong>, <strong>Horn</strong>, or <strong>Limb Segment</strong>.</li>
+        <li><strong>Surface Add-Ons:</strong> One-click humanoid add-ons for <strong>Shoulders</strong> (mounted on the upper arm so they rotate with it), <strong>Breasts</strong>, <strong>Kneecaps</strong>, <strong>Traps</strong>, <strong>Glutes</strong>, and <strong>Ears</strong>.</li>
+        <li><strong>Hand Builder:</strong> Configure 1–6 fingers (3 segments each), optional 2-part thumb, hand size, finger length/thickness, spread, curl (-10 to 100 closed fist), turn (-30° to 110°), and style (<strong>Round</strong>, <strong>Block</strong>, <strong>Taper</strong>)—independently for base hands and grown extra arms.</li>
+        <li><strong>Symmetry:</strong> Toggle quick <strong>X-Mirror</strong> (<kbd>X</kbd>) or open the <strong>Symmetry</strong> section to combine World <strong>X / Y / Z</strong> mirrors (2×/4×/8×) with <strong>Radial</strong> circular symmetry (1–16-fold around X, Y, or Z).</li>
+      </ul>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-3.jpg">
+          <img src="img/shapeit-3.jpg" width="1600" height="1000" alt="Dragon creature base mesh on an animal skeleton with wings and tail">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Creature presets like Dragon, Quadruped, Bird, and Fish use the exact same cage, joint, and grow-part tools on animal skeletons.</figcaption>
+      </figure>
+    </section>
+
+    <section id="brushes">
+      <h2>4. Sculpting &amp; Brushes</h2>
+      <p>
+        Switch to the <strong>Sculpting</strong> tab to turn all visible parts into sculptable meshes. Press <kbd>Space</kbd> for the quick brush picker at the cursor, hold <kbd>Shift</kbd> to temporarily Smooth, and hold <kbd>Ctrl</kbd> (or flip your pen eraser) to invert any brush. Resize with <kbd>[</kbd> / <kbd>]</kbd> or <kbd>Alt+Left-Drag</kbd> on the model; adjust strength with <kbd>Alt+Shift+Left-Drag</kbd>.
+      </p>
+
+      <div class="table-wrap" style="margin:18px 0 24px">
+        <table>
+          <thead>
+            <tr><th>Brush</th><th>Key</th><th>Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Move</td><td><kbd>G</kbd></td><td>Grabs and pulls large forms smoothly with the cursor.</td></tr>
+            <tr><td>Elastic Move</td><td><kbd>E</kbd></td><td>Regularized Kelvinlet elastic deformation fading naturally over 5 radii.</td></tr>
+            <tr><td>Snake Hook</td><td><kbd>K</kbd></td><td>Pulls surface out into horns, spikes, or tentacles (pen pressure tapers size by default).</td></tr>
+            <tr><td>Draw</td><td><kbd>D</kbd></td><td>Raises volume along the eased surface normal.</td></tr>
+            <tr><td>Clay</td><td><kbd>C</kbd></td><td>Builds up toward a plane over the starting surface without piling up in a single stroke.</td></tr>
+            <tr><td>Clay Buildup</td><td><kbd>V</kbd></td><td>Square footprint along the stroke that continues building on itself for planar forms.</td></tr>
+            <tr><td>Smooth</td><td><kbd>S</kbd></td><td>Density-adaptive Laplacian relaxation (1–32 passes per dab).</td></tr>
+            <tr><td>Inflate</td><td><kbd>I</kbd></td><td>Pushes vertices outward along their own normals to thicken forms.</td></tr>
+            <tr><td>Flatten</td><td><kbd>T</kbd></td><td>Presses surface onto a local plane (inverted: pushes away).</td></tr>
+            <tr><td>Pinch</td><td><kbd>P</kbd></td><td>Pulls geometry toward the stroke center line to sharpen edges (inverted: spreads).</td></tr>
+            <tr><td>Dam Standard</td><td><kbd>R</kbd></td><td>Cuts a sharp groove and pulls sides inward across the stroke (inverted: crisp ridge).</td></tr>
+            <tr><td>Layer</td><td><kbd>L</kbd></td><td>Raises to a uniform height within a single stroke.</td></tr>
+            <tr><td>Mask</td><td><kbd>M</kbd></td><td>Paints vertex masks; also supports Box, Lasso, and Circle screen-space selection.</td></tr>
+            <tr><td>Face Set</td><td><kbd>N</kbd></td><td>Paints triangle face sets (<kbd>Ctrl</kbd> grows the clicked set) for isolation and organization.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Brush Feel, Pen Pressure &amp; Focus</h3>
+      <ul>
+        <li><strong>Windows Ink Pen Support:</strong> Tracks every pen sample via smooth curve interpolation, with configurable <strong>Pressure curve</strong>, <strong>Light touch</strong> floor, and independent toggles for pressure-to-strength and pressure-to-size.</li>
+        <li><strong>Per-Brush Controls &amp; Custom Library:</strong> Edit <strong>Falloff Profile</strong> (Smooth, Sphere, Root, Sharp, Linear, Constant, or Custom 5-handle curve), <strong>Lazy Mouse</strong> rope (up to 80 px), height-compensated <strong>Spacing</strong>, <strong>Front Faces Only</strong>, <strong>Connected surface only</strong> (prevents strokes jumping across fingers or folds), and <strong>Auto-Smooth</strong>. Clone or create custom brushes persisted in <code>brushes.json</code>.</li>
+        <li><strong>Part Focus &amp; Fade:</strong> Choose whether strokes affect <em>The part it is pressed on</em> or <em>Every part in reach</em>, and enable <strong>Fade the other parts</strong> to draw unfocused parts at 22% alpha while letting mouse rays pass straight through to the active part.</li>
+      </ul>
+    </section>
+
+    <section id="curves-stamps">
+      <h2>5. Curves, Stamps &amp; Alphas</h2>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-5.jpg">
+          <img src="img/shapeit-5.jpg" width="1600" height="1000" alt="Curve Stitches tool on chest with Red Wax matcap and faded surrounding parts">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Curve Tool (<kbd>Q</kbd>) with the Stitches preset, Red Wax matcap, and Fade the other parts active.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Curve Tool (<kbd>Q</kbd>):</strong> Click on a part to place Catmull-Rom control points projected onto the surface. Click near the curve to insert a point, drag points to adjust, <kbd>Del</kbd> removes a point, <kbd>Enter</kbd> applies as a single undo step, and <kbd>Esc</kbd> cancels. Stamps an alpha along the curve with exact depth (no buildup), spacing, profile, angle/random angle, and start/end taper. Built-in presets: <strong>Seam</strong>, <strong>Ridge</strong>, <strong>Groove</strong>, <strong>Wrinkle</strong>, <strong>Stitches</strong>, and <strong>Rivets</strong> (plus user presets).</li>
+        <li><strong>Stamp Tool (<kbd>B</kbd>):</strong> Hover previews placement on the surface; press and drag outward to scale and rotate interactively, or click to stamp at the last size. Supports alpha stamps with soft edge or profile dome.</li>
+        <li><strong>Alpha Library:</strong> Includes 6 built-in procedural alphas (<strong>Noise</strong>, <strong>Rings</strong>, <strong>Stripes</strong>, <strong>Dots</strong>, <strong>Scales</strong>, <strong>Bar</strong>) plus <strong>Add an image...</strong> for custom alphas shared across brushes, curves, and stamps.</li>
+      </ul>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-6.jpg">
+          <img src="img/shapeit-6.jpg" width="1600" height="1000" alt="Stamp tool with Clay matcap and procedural Alpha library thumbnails">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Stamp Tool (<kbd>B</kbd>) with the Alpha library thumbnails and interactive size/depth/turn controls.</figcaption>
+      </figure>
+    </section>
+
+    <section id="resolution">
+      <h2>6. Resolution, Layers &amp; 100M+ Engine</h2>
+      <p>
+        ShapeIt is architected to sculpt smoothly up to <strong>100 million triangles</strong> within a 16 GB RAM / 8 GB GPU budget using GPU-only BVH chunks, 3 automatic display LODs for parts ≥ 500k triangles, background-threaded topology jobs, and packed disk-spilled undo (512 MB RAM cap, spilling up to 16 GB to a session temp folder).
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/shapeit-4.jpg">
+          <img src="img/shapeit-4.jpg" width="1600" height="1000" alt="Heroic V-Shape joined into one 3.16 million triangle mesh preserving face-set colors and detail">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Voxel Remesh with "Join the parts into one" and "Keep the sculpted detail" merges 49 separate parts into a 3.16M-triangle multires mesh in under 1.5 seconds while preserving Face Sets.</figcaption>
+      </figure>
+
+      <div class="doc-grid-2">
+        <div class="doc-card">
+          <h4>Subdivide &amp; Multiresolution</h4>
+          <p>Subdivide 4× using <strong>Smooth</strong> (Loop) or <strong>Keep shape</strong> (midpoint) up to 100M tris. Multiresolution lets you add levels, step down to adjust broad shapes while keeping fine detail, delete higher levels, or apply.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Voxel Remesh &amp; Join</h4>
+          <p>SDF + Surface Nets remeshing (0.2–30 mm voxels). Enable <strong>Join the parts into one</strong> + <strong>Keep the sculpted detail</strong> to fuse parts smoothly, re-project fine detail as lean Multires levels, and keep PoseCarry bindings and Face Sets.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Decimate &amp; Dyntopo</h4>
+          <p>Quadric-error <strong>Decimate</strong> creates a lighter copy (500 to 5M tris) beside the hidden original. Toggle <strong>Dyntopo</strong> (0.8–20 mm) for local edge splitting and collapsing directly under the brush.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Sculpt Layers &amp; Morph Targets</h4>
+          <p>Stack non-destructive displacement layers per part with <strong>Strength</strong> (-200% to +200%), reorder, duplicate, clear, or bake. Store position <strong>Morph Targets</strong> and blend (0–100%) anytime.</p>
+        </div>
+      </div>
+
+      <h3>Masking &amp; Face Sets</h3>
+      <p>
+        Mask with Brush, Box, Lasso, or Circle (<kbd>Ctrl</kbd> unmasks), then <strong>Invert</strong> (<kbd>Ctrl+I</kbd>), <strong>Clear</strong> (<kbd>Alt+M</kbd>), <strong>Blur</strong>, <strong>Sharpen</strong>, <strong>Mask by cavity</strong>, or <strong>Delete Masked</strong> (<kbd>Del</kbd>). Paint Face Sets (<kbd>N</kbd>) or generate them from masks, then press <kbd>H</kbd> to hide the set under the mouse, <kbd>Shift+H</kbd> to isolate it, and <kbd>Alt+H</kbd> to show all.
+      </p>
+    </section>
+
+    <section id="viewport">
+      <h2>7. Viewport, Matcaps &amp; Reference</h2>
+      <ul>
+        <li><strong>Display &amp; Matcaps:</strong> Open the viewport <strong>Display</strong> popup to switch between <strong>Studio Clay</strong>, <strong>Matte Grey</strong>, <strong>Height</strong>, and <strong>Matcap</strong>. Includes 8 built-in Matcaps (<strong>Clay</strong>, <strong>Grey</strong>, <strong>Red Wax</strong>, <strong>Skin</strong>, <strong>Jade</strong>, <strong>Porcelain</strong>, <strong>Chrome</strong>, <strong>Toon</strong>), custom Matcap image import, optional part-color tinting, <strong>Cavity shading</strong> (0–100%), wireframe (<kbd>W</kbd>), and distance LOD toggle.</li>
+        <li><strong>Reference Window (<code>Windows &gt; Reference</code>):</strong> Load still images, animated GIFs, and videos (with play/pause, speed, loop, frame step, scrub), paste from clipboard, or drag-and-drop. Includes Flip X, Grayscale, and viewport background/foreground overlay.</li>
+        <li><strong>Turnaround Views Tab:</strong> Assign orthographic reference sheets to <strong>Front, Back, Right, Left, and Top</strong> world-space planes with crop, height, offset, opacity, <strong>Fit to Model</strong>, and one-click <strong>Look</strong> camera snap.</li>
+        <li><strong>Pen-Friendly Navigation:</strong> Orbit with Right-drag, <kbd>Alt+Left-Drag</kbd>, or <strong>Left-drag off the model</strong> while sculpting. Pan with Middle-drag or <kbd>Shift+Right-Drag</kbd>. Zoom with Scroll or <kbd>Alt+Right-Drag</kbd> (down to 2 mm close-ups), with Turntable/Trackball and orbit-under-mouse options.</li>
+      </ul>
+    </section>
+
+    <section id="files-shortcuts">
+      <h2>8. Files, Export &amp; Shortcuts</h2>
+      <ul>
+        <li><strong>Native Project (<code>.shapit</code> + <code>.sculpt</code>):</strong> Saves the complete multi-element scene, skeletons, cages, tubes, symmetry, and reference state in <code>.shapit</code>, alongside a multi-threaded block-compressed <code>.sculpt</code> sidecar for sculpt geometry, layers, morphs, multires, and bindings (~0.66 GB at 100M tris).</li>
+        <li><strong>Autosave &amp; Crash Recovery:</strong> Background autosave runs every 2–15 minutes (yielding on user input) with a <strong>Recover?</strong> prompt after any unclean exit.</li>
+        <li><strong>Export:</strong> Export <strong>Wavefront OBJ</strong> (<kbd>Ctrl+E</kbd>) or <strong>skinned Binary glTF (<code>.glb</code>)</strong> with the character's full joint hierarchy and weights. <em>(Currently exports from the Base Mesh / merged character build; direct high/low sculpt export and STL are planned next.)</em></li>
+      </ul>
+
+      <h3>Quick Keyboard Reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Shortcut</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>New / Open / Save / Save As</td><td><kbd>Ctrl+N</kbd> · <kbd>Ctrl+O</kbd> · <kbd>Ctrl+S</kbd> · <kbd>Ctrl+Shift+S</kbd></td></tr>
+            <tr><td>Export OBJ / Undo / Redo</td><td><kbd>Ctrl+E</kbd> · <kbd>Ctrl+Z</kbd> · <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></td></tr>
+            <tr><td>Toggle X-Mirror / Frame Selected / Frame All</td><td><kbd>X</kbd> · <kbd>F</kbd> · <kbd>Home</kbd></td></tr>
+            <tr><td>Camera Views (Persp / Front / Right / Top)</td><td><kbd>0</kbd> · <kbd>1</kbd> (<kbd>Ctrl+1</kbd> Back) · <kbd>3</kbd> (<kbd>Ctrl+3</kbd> Left) · <kbd>7</kbd> (<kbd>Ctrl+7</kbd> Bottom)</td></tr>
+            <tr><td>Base Mesh Gizmos &amp; Tube Mode</td><td><kbd>W</kbd> Move · <kbd>E</kbd> Rotate · <kbd>R</kbd> Scale · <kbd>T</kbd> Tube Mode</td></tr>
+            <tr><td>Sculpt Brush Picker / Curve / Stamp / Wireframe</td><td><kbd>Space</kbd> · <kbd>Q</kbd> · <kbd>B</kbd> · <kbd>W</kbd></td></tr>
+            <tr><td>Brush Radius / Strength</td><td><kbd>[</kbd> <kbd>]</kbd> or <kbd>Alt+Drag</kbd> · <kbd>Alt+Shift+Drag</kbd></td></tr>
+            <tr><td>Mask Invert / Clear / Delete Masked</td><td><kbd>Ctrl+I</kbd> · <kbd>Alt+M</kbd> · <kbd>Del</kbd></td></tr>
+            <tr><td>Face Sets Hide / Isolate / Show All</td><td><kbd>H</kbd> · <kbd>Shift+H</kbd> · <kbd>Alt+H</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>it3d · ShapeIt Documentation</div>
+    <div class="footer-links">
+      <a href="index.html">Overview</a>
+      <a href="shapeit.html">ShapeIt Docs</a>
+      <a href="animit.html">AnimIt Docs</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

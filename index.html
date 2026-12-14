@@ -3,268 +3,442 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>it3d: ShapeIt &amp; AnimIt</title>
-<meta name="claude:search" content="A one-page website for two desktop 3D character tools: ShapeIt, a sculpting application that starts from a base mesh built out of body parts, and AnimIt, which rigs and animates 3D models. Dark studio style with a screenshot slideshow of each workflow, feature cards and a comparison table.">
-<style>
-  :root {
-    --bg: #14161b;
-    --panel: #1c1f26;
-    --line: #2c303a;
-    --text: #e6e8ec;
-    --muted: #9aa1ad;
-    --shape: #4fb3a9;
-    --anim: #e0a43a;
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  body {
-    margin: 0;
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  header { border-bottom: 1px solid var(--line); }
-  nav { display: flex; align-items: center; gap: 28px; height: 60px; }
-  nav .logo { font-weight: 700; letter-spacing: .5px; margin-right: auto; }
-  nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
-  nav a:hover { color: var(--text); }
-
-  .hero { padding: 80px 0 64px; }
-  .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 16px; max-width: 22ch; }
-  .hero p { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0; }
-
-  .flow {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    margin-top: 36px; font-size: 15px; color: var(--muted);
-  }
-  .flow span { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
-  .flow .s { color: var(--shape); border-color: color-mix(in srgb, var(--shape) 45%, transparent); }
-  .flow .a { color: var(--anim); border-color: color-mix(in srgb, var(--anim) 45%, transparent); }
-
-  section.app { padding: 56px 0; border-top: 1px solid var(--line); }
-  .tag { font-size: 15px; font-weight: 600; }
-  #shapeit .tag { color: var(--shape); }
-  #animit .tag { color: var(--anim); }
-  section.app h2 { font-size: 34px; margin: 4px 0 12px; }
-  section.app > .wrap > p { color: var(--muted); max-width: 64ch; margin: 0 0 32px; font-size: 17px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
-  .card h3 { margin: 0 0 8px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  h3.wf { margin: 0 0 12px; font-size: 20px; }
-  .show { margin-bottom: 40px; }
-  .show button { font: inherit; font-size: 15px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
-  .show button:hover { color: var(--text); }
-  .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  #shapeit [aria-current] { color: var(--text); border-color: var(--shape); }
-  #animit [aria-current] { color: var(--text); border-color: var(--anim); }
-  figure { margin: 0; }
-  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
-  figcaption { color: var(--muted); margin: 10px 0; }
-  .pager { display: flex; gap: 8px; justify-content: flex-end; }
-
-  .compare { padding: 56px 0 72px; border-top: 1px solid var(--line); }
-  .compare h2 { font-size: 28px; margin: 0 0 20px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  td:first-child { color: var(--muted); width: 22%; }
-
-  @media (max-width: 600px) {
-    table { font-size: 14px; }
-    tr.head { display: none; }
-    tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    th, td { border: 0; padding: 3px 0; width: auto !important; }
-    td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
-    td:first-child { color: var(--text); font-weight: 600; }
-  }
-
-  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
-</style>
+<title>it3d — ShapeIt &amp; AnimIt</title>
+<meta name="description" content="Two focused desktop studios for 3D characters: ShapeIt for modular blockout and 100M-triangle sculpting, and AnimIt for auto-fit rigging, seam-driven skinning, physics-assisted animation, lip sync, and Blender/Cascadeur/FBX/GLB export.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <nav>
-      <span class="logo">it3d</span>
-      <a href="#shapeit">ShapeIt</a>
-      <a href="#animit">AnimIt</a>
-      <a href="#compare">Compare</a>
+    <nav aria-label="Primary">
+      <a class="logo" href="index.html">
+        <span class="logo-dots" aria-hidden="true"><i class="d-shape"></i><i class="d-anim"></i></span>
+        it3d
+      </a>
+      <div class="nav-links">
+        <a href="#shapeit">ShapeIt</a>
+        <a href="#animit">AnimIt</a>
+        <a href="#compare">Compare</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="shapeit.html">ShapeIt Docs</a>
+        <a href="animit.html">AnimIt Docs</a>
+      </div>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <h1>Two desktop tools for 3D characters, from shape to motion</h1>
-    <p>ShapeIt is for shaping and sculpting a character. AnimIt takes a 3D model, rigs it and animates it.
-       You can use them together or on their own.</p>
-    <div class="flow">
-      <span class="s">ShapeIt: shape and sculpt</span> →
-      <span>export the mesh</span> →
-      <span class="a">AnimIt: rig, skin and animate</span>
-    </div>
-  </div>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Desktop 3D Character Suite · C++20 &amp; OpenGL</div>
+      <h1>Two focused studios for 3D characters, from first silhouette to final motion</h1>
+      <p class="lead">
+        <strong>ShapeIt</strong> blocks out characters and creatures from modular parts and sculpts them up to 100M+ triangles.
+        <strong>AnimIt</strong> imports any 3D mesh, auto-fits a rig, computes clean seam-driven skinning, and animates with
+        layered keyframes, physics, parkour, lip sync, and facial mocap. Use them together or independently.
+      </p>
 
+      <div class="flow" aria-label="Character pipeline">
+        <span class="pill s">ShapeIt · Block out &amp; sculpt</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="pill">Export OBJ / GLB</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="pill a">AnimIt · Rig, skin &amp; animate</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="pill">FBX · GLB · Blender · Cascadeur</span>
+      </div>
+
+      <div class="duo-grid">
+        <article class="app-teaser shape">
+          <div class="app-teaser-head">
+            <h2>ShapeIt</h2>
+            <span class="badge shape">Blockout &amp; Sculpting</span>
+          </div>
+          <p>
+            Start from stylized humanoids, creatures, primitives, or freehand Bezier tubes instead of a blank sphere.
+            Sculpt separate parts or join them into a single multiresolution mesh with layers, morph targets, curves, and stamps.
+          </p>
+          <div class="stat-row">
+            <span class="stat-chip">100M+ tri engine</span>
+            <span class="stat-chip">14 brushes + Curves &amp; Stamps</span>
+            <span class="stat-chip">6 people &amp; 4 creature presets</span>
+            <span class="stat-chip">Round-trip PoseCarry</span>
+          </div>
+          <div class="teaser-actions">
+            <a class="btn btn-shape" href="shapeit.html">Read ShapeIt Docs →</a>
+            <a class="btn" href="#shapeit">Explore workflow</a>
+          </div>
+        </article>
+
+        <article class="app-teaser anim">
+          <div class="app-teaser-head">
+            <h2>AnimIt</h2>
+            <span class="badge anim">Rigging &amp; Animation</span>
+          </div>
+          <p>
+            Drop in an FBX, GLB, OBJ, or STL. AnimIt checks mesh health, auto-fits humanoid or animal rigs,
+            slices clean skinning seams, and gives you direct posing, layered timelines, ragdoll physics, wall parkour, lip sync, and face mocap.
+          </p>
+          <div class="stat-row">
+            <span class="stat-chip">Humanoid + 6 animal groups</span>
+            <span class="stat-chip">Auto-fit &amp; Seam Skinning</span>
+            <span class="stat-chip">Physics, Paths &amp; Wall Moves</span>
+            <span class="stat-chip">Blender Control Rig</span>
+          </div>
+          <div class="teaser-actions">
+            <a class="btn btn-anim" href="animit.html">Read AnimIt Docs →</a>
+            <a class="btn" href="#animit">Explore workflow</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHAPEIT SECTION -->
   <section class="app" id="shapeit">
     <div class="wrap">
-      <div class="tag">Sculpting</div>
-      <h2>ShapeIt</h2>
-      <p>ShapeIt is a sculpting application for characters. Instead of starting from a ball or a cube,
-         you block out the body from separate parts, merge them into one mesh and sculpt from there.
-         The sculpting tools are still in development.</p>
+      <div class="section-head">
+        <div>
+          <div class="tag">Blockout &amp; High-Resolution Sculpting</div>
+          <h2>ShapeIt</h2>
+          <p>
+            ShapeIt pairs a fast modular character builder with a full high-resolution sculpting studio.
+            Block out proportions on a live skeleton using lattice-caged parts, primitives, and Bezier tubes,
+            then switch straight into Sculpting—with round-trip PoseCarry if you adjust proportions later.
+          </p>
+        </div>
+        <a class="btn btn-shape" href="shapeit.html">Full ShapeIt Docs →</a>
+      </div>
 
-      <h3 class="wf">Workflow</h3>
       <div class="show" data-app="ShapeIt">
-        <ol class="steps">
-          <li><button type="button" aria-current="step">1. Pick a character</button></li>
-          <li><button type="button">2. Shape the parts</button></li>
-          <li><button type="button">3. Merge</button></li>
-        </ol>
+        <div class="show-top">
+          <ol class="steps">
+            <li><button type="button" aria-current="step">1. Pick a Base</button></li>
+            <li><button type="button">2. Cage &amp; Proportions</button></li>
+            <li><button type="button">3. Creatures</button></li>
+            <li><button type="button">4. High-Res Sculpt &amp; Join</button></li>
+            <li><button type="button">5. Curve Tool &amp; Matcaps</button></li>
+            <li><button type="button">6. Stamps &amp; Alphas</button></li>
+          </ol>
+          <div class="pager">
+            <button type="button" data-d="-1" aria-label="Previous slide">← Prev</button>
+            <span class="counter" aria-live="polite">1 / 6</span>
+            <button type="button" data-d="1" aria-label="Next slide">Next →</button>
+          </div>
+        </div>
+
         <figure>
-          <a href="img/shapeit-1.jpg"><img src="img/shapeit-1.jpg" width="1600" height="1000" alt="ShapeIt New Character window with body types and creatures"></a>
-          <figcaption>Start from a body type such as Heroic, Athletic or Slender, or from a creature: quadruped, bird, dragon or fish.</figcaption>
+          <a class="shot-frame" href="img/shapeit-1.jpg">
+            <img src="img/shapeit-1.jpg" width="1600" height="1000" alt="ShapeIt New Character dialog showing People presets, Creature presets, and Freehand Bezier Tube Canvas">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Start fast:</strong> Choose from 6 humanoid body types, 4 creature skeletons, or open a Freehand Bezier Tube Canvas—and combine multiple characters, primitives, and tubes in one Scene Outliner.</figcaption>
+          </div>
         </figure>
+
         <figure hidden>
-          <a href="img/shapeit-2.jpg"><img src="img/shapeit-2.jpg" width="1600" height="1000" alt="A character built from colour-coded body parts, with the control points of the belly selected"></a>
-          <figcaption>Each body part is separate and colour coded. Swap its shape, drag its control points, or move joints to change proportions.</figcaption>
+          <a class="shot-frame" href="img/shapeit-2.jpg">
+            <img src="img/shapeit-2.jpg" width="1600" height="1000" alt="Athletic Male base mesh in perspective view with color-coded modular parts and Belly lattice cage selected">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Modular parts &amp; cages:</strong> Each body part sits on a live skeleton with a minimal 3D lattice cage. Swap part shapes, drag joints to set proportions, toggle Digilegs, or grow extra limbs, wings, horns, and tails.</figcaption>
+          </div>
         </figure>
+
         <figure hidden>
-          <a href="img/shapeit-3.jpg"><img src="img/shapeit-3.jpg" width="1600" height="1000" alt="The same character merged into one smooth mesh"></a>
-          <figcaption>Merge the parts into a single mesh, ready for sculpting and export.</figcaption>
+          <a class="shot-frame" href="img/shapeit-3.jpg">
+            <img src="img/shapeit-3.jpg" width="1600" height="1000" alt="Dragon creature base mesh on an animal skeleton with wings, snout, and tail in perspective view">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Built-in creatures:</strong> Quadruped, Bird, Dragon, and Fish presets use the same modular NURBS parts on dedicated animal skeletons, ready to customize or sculpt.</figcaption>
+          </div>
         </figure>
-        <div class="pager"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></div>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/shapeit-4.jpg">
+            <img src="img/shapeit-4.jpg" width="1600" height="1000" alt="Heroic V-Shape joined into a single 3.16 million triangle sculpt mesh with face-set colors, sculpt tools bar, and brush profile curve">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Sculpt separate or joined:</strong> Voxel-remesh and join parts into one seamless mesh while preserving sculpted detail as lean multiresolution levels and keeping per-part Face Sets—scaling smoothly to 100M+ triangles.</figcaption>
+          </div>
+        </figure>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/shapeit-5.jpg">
+            <img src="img/shapeit-5.jpg" width="1600" height="1000" alt="Curve Stitches tool drawing a Catmull-Rom stitch line on the chest with Red Wax matcap and faded surrounding parts">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Curve Tool &amp; Focus mode:</strong> Place surface-projected Catmull-Rom curves for seams, ridges, grooves, stitches, and rivets. Fade unfocused parts out of the way and preview with 8 built-in or custom Matcaps.</figcaption>
+          </div>
+        </figure>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/shapeit-6.jpg">
+            <img src="img/shapeit-6.jpg" width="1600" height="1000" alt="Stamp tool with Clay matcap and procedural Alpha library thumbnails visible in the Inspector">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>Stamps &amp; Alpha library:</strong> Interactive drag-to-scale-and-rotate alpha stamping with procedural Noise, Rings, Stripes, Dots, Scales, Bar, and custom user alpha images.</figcaption>
+          </div>
+        </figure>
       </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Body parts, not primitives</h3>
-          <p>Head, chest, belly, hips and limbs are separate parts with a few control points each, so big shapes are quick to adjust.</p>
+          <h3>Modular Parts, Cages &amp; Skeleton</h3>
+          <p>6 humanoid presets, 4 creature presets, standalone primitives, and freehand Bezier tubes. Edit proportions by dragging skeleton joints, subdivide part cages without changing silhouette, toggle Digilegs, grow limbs/wings/tails/horns, and customize 1–6 finger hands.</p>
         </div>
         <div class="card">
-          <h3>Proportions</h3>
-          <p>Drag joints to lengthen or move limbs and the parts follow. X-Mirror keeps both sides the same.</p>
+          <h3>14 Brushes, Curves &amp; Stamps</h3>
+          <p>Move, Elastic Move, Snake Hook, Draw, Clay, Clay Buildup, Smooth, Inflate, Flatten, Pinch, Dam Standard, Layer, Mask, and Face Set—plus custom brush presets, Windows Ink pen pressure, Lazy Mouse, Connected-Surface-Only strokes, Catmull-Rom Curves, and Alpha Stamps.</p>
         </div>
         <div class="card">
-          <h3>Add-on parts</h3>
-          <p>Add shoulders, breasts, kneecaps, traps, glutes and ears where the character needs them.</p>
+          <h3>100M+ Triangle Multires Engine</h3>
+          <p>GPU-only BVH chunk rendering with 3 automatic display LODs, background-threaded Subdivide, Voxel Remesh/Join (preserving fine detail as lean Multires levels), Decimate, Dyntopo, and disk-spilled packed undo up to 16 GB.</p>
         </div>
         <div class="card">
-          <h3>Reference &amp; export</h3>
-          <p>A reference window for images and videos next to your model. Export the mesh as OBJ.</p>
+          <h3>Layers, Morph Targets &amp; PoseCarry</h3>
+          <p>Stack non-destructive displacement layers (-200% to +200%) and store blendable Morph Targets per part. Jump back to Base Mesh anytime—dragging joints or cages deforms your sculpt live via PoseCarry.</p>
+        </div>
+        <div class="card">
+          <h3>Symmetry, Masking &amp; Face Sets</h3>
+          <p>Combine World X/Y/Z mirrors with up to 16-fold Radial symmetry or per-part local mirror. Mask with Brush, Box, Lasso, Circle, or Cavity; organize and isolate regions with painted Face Sets.</p>
+        </div>
+        <div class="card">
+          <h3>Matcaps, Reference &amp; Export</h3>
+          <p>Studio Clay, Matte Grey, Height, Cavity shading, and 8 built-in + custom Matcaps. Built-in Reference window for images, GIFs, videos, and 5-view orthographic turnaround sheets. Saves compressed <code>.shapit</code> + <code>.sculpt</code> with autosave recovery; exports OBJ and skinned GLB.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ANIMIT SECTION -->
   <section class="app" id="animit">
     <div class="wrap">
-      <div class="tag">Rigging &amp; animation</div>
-      <h2>AnimIt</h2>
-      <p>AnimIt turns a static 3D model into one you can animate. Import a model and choose a rig template.
-         AnimIt fits the skeleton to the mesh for you. Then bind the skin and pose the character with direct,
-         hands-on controls.</p>
+      <div class="section-head">
+        <div>
+          <div class="tag">Rigging, Skinning &amp; Animation Studio</div>
+          <h2>AnimIt</h2>
+          <p>
+            AnimIt turns any static 3D model into an animation-ready character in four connected stages:
+            Model Health Check, Auto-Fit Rigging, Seam-Driven Skinning, and a full Animation studio with
+            direct posing, layered timelines, ragdoll physics, footsteps, wall parkour, lip sync, and facial mocap.
+          </p>
+        </div>
+        <a class="btn btn-anim" href="animit.html">Full AnimIt Docs →</a>
+      </div>
 
-      <h3 class="wf">Workflow</h3>
       <div class="show" data-app="AnimIt">
-        <ol class="steps">
-          <li><button type="button" aria-current="step">1. Import</button></li>
-          <li><button type="button">2. Rig</button></li>
-          <li><button type="button">3. Skin</button></li>
-          <li><button type="button">4. Animate</button></li>
-        </ol>
+        <div class="show-top">
+          <ol class="steps">
+            <li><button type="button" aria-current="step">1. Model &amp; Health</button></li>
+            <li><button type="button">2. Auto-Fit Rig</button></li>
+            <li><button type="button">3. Seams</button></li>
+            <li><button type="button">4. Weight Paint</button></li>
+            <li><button type="button">5. Key Lineup</button></li>
+            <li><button type="button">6. Timeline &amp; Lip Sync</button></li>
+            <li><button type="button">7. Physics &amp; Walls</button></li>
+            <li><button type="button">8. Export &amp; Blender</button></li>
+          </ol>
+          <div class="pager">
+            <button type="button" data-d="-1" aria-label="Previous slide">← Prev</button>
+            <span class="counter" aria-live="polite">1 / 8</span>
+            <button type="button" data-d="1" aria-label="Next slide">Next →</button>
+          </div>
+        </div>
+
         <figure>
-          <a href="img/animit-1.jpg"><img src="img/animit-1.jpg" width="1600" height="900" alt="AnimIt with an imported human model and its orientation check"></a>
-          <figcaption>Import a model. AnimIt checks the mesh and which way it faces.</figcaption>
+          <a class="shot-frame" href="img/animit-1.jpg">
+            <img src="img/animit-1.jpg" width="1600" height="900" alt="AnimIt Model stage showing auto-orientation check, Mesh Health Checklist, and Place on Ground controls">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>1. Import &amp; Health Check:</strong> Drag in <code>.fbx</code>, <code>.glb</code>/<code>.gltf</code>, <code>.obj</code>, or <code>.stl</code>. AnimIt detects up/front axes, flags open edges, flipped faces, or debris, and builds an outfit envelope if a clothed mesh has no body underneath.</figcaption>
+          </div>
         </figure>
+
         <figure hidden>
-          <a href="img/animit-2.jpg"><img src="img/animit-2.jpg" width="1600" height="900" alt="A skeleton of yellow joint dots fitted to the model"></a>
-          <figcaption>The skeleton is fitted to the mesh automatically. Drag any joint dot to correct it.</figcaption>
+          <a class="shot-frame" href="img/animit-2.jpg">
+            <img src="img/animit-2.jpg" width="1600" height="900" alt="AnimIt Rigging stage with 106-dot fitted humanoid skeleton, Jiggle Bones panel, and Test Poses strip">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>2. Auto-Fit Rigging:</strong> Pick Humanoid or any of 6 animal groups (Quadruped, Bird, Fish, Serpent, Arthropod, Cephalopod) with modular fingers, tails, ears, horns, wings, Face Rig, and click-to-extrude Jiggle Bones.</figcaption>
+          </div>
         </figure>
+
         <figure hidden>
-          <a href="img/animit-3.jpg"><img src="img/animit-3.jpg" width="1600" height="900" alt="Orange seam outlines splitting the model into coloured parts"></a>
-          <figcaption>Seam outlines split the skin between bones. Move them, or paint weights by hand.</figcaption>
+          <a class="shot-frame" href="img/animit-3.jpg">
+            <img src="img/animit-3.jpg" width="1600" height="900" alt="AnimIt Skinning Seams view with orange surface-sliced separating outlines and color-coded body parts">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>3. Seam-Driven Skinning:</strong> Orange outlines sliced along the mesh at each joint automatically produce clean skin weights—slide or merge seams, combine Linear and Dual Quaternion blending, and tune joint correctives.</figcaption>
+          </div>
         </figure>
+
         <figure hidden>
-          <a href="img/animit-4.jpg"><img src="img/animit-4.jpg" width="1600" height="900" alt="A posed model with a motion path and keyframes on the timeline"></a>
-          <figcaption>Drag the body to pose it, set keyframes on the timeline and check the motion paths.</figcaption>
+          <a class="shot-frame" href="img/animit-4.jpg">
+            <img src="img/animit-4.jpg" width="1600" height="900" alt="AnimIt Weight Painting heatmap on head with tablet pen pressure controls and Test Pose Strip">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>4. Weight Painting &amp; Test Poses:</strong> Paint weights directly on the 3D mesh with graphics tablet pen pressure while scrubbing the built-in Test Pose Strip and Stretch Map to catch tearing immediately.</figcaption>
+          </div>
         </figure>
-        <div class="pager"><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button></div>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/animit-5.jpg">
+            <img src="img/animit-5.jpg" width="1600" height="900" alt="AnimIt Key Lineup showing posed keyframes side-by-side in 3D space with animation library on the right">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>5. Direct Posing &amp; Key Lineup:</strong> Drag the skin directly with IK/FK, Pose Assist, Squash &amp; Stretch, and 2D controller boards. Inspect and pose every keyframe side-by-side with Key Lineup or Onion Skins.</figcaption>
+          </div>
+        </figure>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/animit-7.jpg">
+            <img src="img/animit-7.jpg" width="1600" height="900" alt="AnimIt Layered Timeline with Jitter and Stagger in-between modifiers, audio waveform, Live Voice microphone, and Lip Sync panel">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>6. Layered Timeline &amp; Lip Sync:</strong> Stack masked pose layers, add Jitter/Stagger/Overshoot/Ballistic in-between modifiers, and drive automatic jaw and mouth Lip Sync from audio files or a live microphone.</figcaption>
+          </div>
+        </figure>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/animit-9.jpg">
+            <img src="img/animit-9.jpg" width="1600" height="900" alt="AnimIt Wall Moves parkour against an environment wall with Physics Layer controls and Jiggle settings">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>7. Physics Layer &amp; Wall Parkour:</strong> Paint Wall Runs, Wall Jumps, Climbs, and Ledge Grabs directly onto environment walls, and run a muscle-driven Physics layer with automatic falls/get-up, jiggle spots, and cloth lag.</figcaption>
+          </div>
+        </figure>
+
+        <figure hidden>
+          <a class="shot-frame" href="img/animit-10.jpg">
+            <img src="img/animit-10.jpg" width="1600" height="900" alt="AnimIt Send to Blender dialog with two characters throwing a ball prop and animation library visible">
+            <span class="shot-zoom-hint">Click to zoom</span>
+          </a>
+          <div class="show-foot">
+            <figcaption><strong>8. Export Anywhere:</strong> Send straight to Blender with an auto-generated IK/FK control rig, export for Cascadeur Quick Rigging, or write native binary <code>.fbx</code> and <code>.glb</code> with baked clips and props.</figcaption>
+          </div>
+        </figure>
       </div>
 
       <div class="grid">
         <div class="card">
-          <h3>Import any model</h3>
-          <p>Opens .fbx, .glb / .gltf, .obj and .stl, by drag and drop or the file menu. A model health check finds
-             problems such as flipped faces and holes, and fixes the up axis and facing direction automatically.</p>
+          <h3>Smart Import &amp; Mesh Health</h3>
+          <p>Opens <code>.fbx</code>, <code>.glb</code>/<code>.gltf</code>, <code>.obj</code>, and <code>.stl</code>. Auto-orients axes, highlights open edges, non-manifold geometry, flipped faces, and debris, and builds a voxel body envelope for layered outfits without an under-body.</p>
         </div>
         <div class="card">
-          <h3>Rig templates</h3>
-          <p>Humanoid or animal (quadruped, bird, fish, serpent, arthropod), with optional parts:
-             fingers, toes, tail, animal ears, double-knee legs, jaw, horns and wings. One-click presets such as Werewolf, Fox Anthro and Demon.</p>
+          <h3>Humanoid &amp; 6 Animal Rig Groups</h3>
+          <p>Auto-fits Humanoid, Quadruped, Bird, Fish, Serpent, Arthropod, and Cephalopod rigs with optional fingers, toes, digitigrade/hoofed legs, tails, ears, horns, wings, feathers, Face Rig, and Jiggle Bones—plus confidence flags and Borrow Rig.</p>
         </div>
         <div class="card">
-          <h3>Auto-fit rigging</h3>
-          <p>Places joints by reading the mesh's shape. It finds the hips, knees, fingers, ears and tail,
-             and marks joints it is unsure about. You can adjust every joint by hand with mirror symmetry.</p>
+          <h3>Seams, Weights &amp; Armor/Clothes</h3>
+          <p>Surface-sliced seam outlines, Dual Quaternion &amp; Linear skinning, joint correctives, and tablet-pressure weight painting. Attach extra clothes, weapons, and armor pieces with automatic 8-direction collision limits.</p>
         </div>
         <div class="card">
-          <h3>Seams &amp; skinning</h3>
-          <p>Seam outlines at every joint split the mesh into bone parts and produce clean skin weights.
-             You can adjust them with weight painting. Clothing layers are supported.</p>
+          <h3>Direct Posing &amp; 2D Controllers</h3>
+          <p>Drag skin directly with analytical IK/CCD, Pose Assist full-body settling, Squash &amp; Stretch, Grounded posing physics (Balance, Drop to Ground, Gravity Settle), and 2D controller boards for Body, Hands, and Face + Custom Blink.</p>
         </div>
         <div class="card">
-          <h3>Posing &amp; controllers</h3>
-          <p>Grab the skin and drag to pose, with IK for arms and legs. 2D controller boards for body, hands and face,
-             squash &amp; stretch, and joint correctives to keep bends rounded.</p>
+          <h3>Layered Timeline, Paths &amp; Feel</h3>
+          <p>Masked override layers, Smooth/Linear/Step/Hold curves, Jitter/Stagger/Overshoot/Ballistic modifiers, Loop &amp; Cyclic In-Place modes, Feel Automation (Exaggerate, Alive, Moods), 3D Motion Paths with Smooth Brush, and Key Lineup.</p>
         </div>
         <div class="card">
-          <h3>Animate &amp; export</h3>
-          <p>Set keyframes on a timeline, with physics helpers. Export the rigged model as FBX,
-             or send it straight to Blender with a control rig. Runs on Windows and Linux.</p>
+          <h3>Footsteps, Wall Parkour &amp; Physics</h3>
+          <p>Draw Bezier paths for humanoid footsteps, quadruped walks, serpent slithers, or fish swimming. Paint Wall Runs/Jumps/Climbs/Ledge Grabs, throw/catch keyed props, and simulate ragdoll Physics in Ground, Water, or Air with auto get-up.</p>
+        </div>
+        <div class="card">
+          <h3>Lip Sync &amp; Facial Mocap</h3>
+          <p>Sync <code>.wav</code>, <code>.mp3</code>, or <code>.flac</code> audio on the timeline for automatic vowel/consonant Lip Sync, or record live from a microphone. Capture head, gaze, blinks, brows, and mouth from a live webcam or video file.</p>
+        </div>
+        <div class="card">
+          <h3>Blender, Cascadeur, FBX &amp; GLB</h3>
+          <p>Native zero-dependency binary FBX 7.4 and glTF 2.0 (<code>.glb</code>), one-click Send to Blender with a full IK/FK control rig and sidebar panel, and Cascadeur Quick Rigging export. Runs natively on Windows and Linux.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- COMPARISON SECTION -->
   <section class="compare" id="compare">
     <div class="wrap">
       <h2>At a glance</h2>
-      <table>
-        <tr class="head"><th></th><th style="color:var(--shape)">ShapeIt</th><th style="color:var(--anim)">AnimIt</th></tr>
-        <tr><td>Purpose</td><td data-l="ShapeIt">Shape and sculpt a character</td><td data-l="AnimIt">Rig and animate an existing model</td></tr>
-        <tr><td>You start with</td><td data-l="ShapeIt">A body type or creature preset</td><td data-l="AnimIt">A 3D model file</td></tr>
-        <tr><td>Main work</td><td data-l="ShapeIt">Body parts, proportions, merging, sculpting (in development)</td><td data-l="AnimIt">Fitting the rig, seams &amp; weights, posing, keyframes</td></tr>
-        <tr><td>Output</td><td data-l="ShapeIt">OBJ mesh</td><td data-l="AnimIt">Rigged FBX, Blender</td></tr>
-      </table>
+      <p class="sub">How ShapeIt and AnimIt fit together—and what each one focuses on.</p>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead>
+            <tr class="head">
+              <th></th>
+              <th style="color:var(--shape)">ShapeIt</th>
+              <th style="color:var(--anim)">AnimIt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Purpose</td>
+              <td data-l="ShapeIt">Character &amp; creature blockout and high-resolution 3D sculpting</td>
+              <td data-l="AnimIt">Rigging, skinning, posing, physics, and animating existing 3D models</td>
+            </tr>
+            <tr>
+              <td>Starting point</td>
+              <td data-l="ShapeIt">6 humanoid presets, 4 creature presets, primitives, or freehand Bezier tubes</td>
+              <td data-l="AnimIt">Any <code>.fbx</code>, <code>.glb</code>/<code>.gltf</code>, <code>.obj</code>, or <code>.stl</code> mesh</td>
+            </tr>
+            <tr>
+              <td>Core workflow</td>
+              <td data-l="ShapeIt">Base Mesh (cages, joints, add-ons) → Sculpting (brushes, curves, stamps, layers, multires) with round-trip PoseCarry</td>
+              <td data-l="AnimIt">Model Health → Auto-Fit Rigging → Seams &amp; Weight Painting → Animation (Posing, Timeline, Physics, Lip Sync, Face Mocap)</td>
+            </tr>
+            <tr>
+              <td>Creatures &amp; extras</td>
+              <td data-l="ShapeIt">Quadruped, Bird, Dragon, Fish, Digilegs, grown limbs/wings/tails/horns, 1–6 finger hands</td>
+              <td data-l="AnimIt">Humanoid + Quadruped, Bird, Fish, Serpent, Arthropod, Cephalopod, Face Rig, Jiggle Bones, Clothes &amp; Armor</td>
+            </tr>
+            <tr>
+              <td>Standout capabilities</td>
+              <td data-l="ShapeIt">100M+ tri GPU engine, Voxel Join keeping detail as Multires, Layers &amp; Morph Targets, 8+ Matcaps, Reference Turnarounds</td>
+              <td data-l="AnimIt">Seam-sliced skinning, Pose Assist, Footsteps &amp; Animal Paths, Wall Parkour, Ragdoll Physics + Auto Get-Up, Lip Sync &amp; Face Mocap</td>
+            </tr>
+            <tr>
+              <td>Project &amp; Export</td>
+              <td data-l="ShapeIt"><code>.shapit</code> + compressed <code>.sculpt</code> sidecar; exports OBJ and skinned GLB</td>
+              <td data-l="AnimIt"><code>.animit</code> project; exports native binary FBX, GLB, Send to Blender (Control Rig), Cascadeur</td>
+            </tr>
+            <tr>
+              <td>Documentation</td>
+              <td data-l="ShapeIt"><a href="shapeit.html" style="color:var(--shape);font-weight:600">ShapeIt Documentation →</a></td>
+              <td data-l="AnimIt"><a href="animit.html" style="color:var(--anim);font-weight:600">AnimIt Documentation →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">it3d · ShapeIt &amp; AnimIt</div>
+  <div class="wrap footer-inner">
+    <div>it3d · ShapeIt &amp; AnimIt</div>
+    <div class="footer-links">
+      <a href="index.html">Overview</a>
+      <a href="shapeit.html">ShapeIt Docs</a>
+      <a href="animit.html">AnimIt Docs</a>
+    </div>
+  </div>
 </footer>
 
-<script>
-  for (const show of document.querySelectorAll('.show')) {
-    const figures = show.querySelectorAll('figure');
-    const tabs = show.querySelectorAll('.steps button');
-    let at = 0;
-    const go = (n) => {
-      at = (n + figures.length) % figures.length;
-      figures.forEach((f, i) => f.hidden = i !== at);
-      tabs.forEach((t, i) => i === at ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'));
-    };
-    tabs.forEach((t, i) => t.onclick = () => go(i));
-    for (const b of show.querySelectorAll('[data-d]')) b.onclick = () => go(at + Number(b.dataset.d));
-  }
-</script>
-
+<script src="site.js"></script>
 </body>
 </html>

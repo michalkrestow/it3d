@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnimIt Documentation — it3d</title>
+<meta name="description" content="Complete user documentation for AnimIt: 3D model health check, auto-fit humanoid and animal rigging, seam-driven skinning, direct posing, layered timeline, footsteps, wall parkour, ragdoll physics, lip sync, facial mocap, and Blender/Cascadeur/FBX/GLB export.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docs-anim">
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="logo" href="index.html">
+        <span class="logo-dots" aria-hidden="true"><i class="d-shape"></i><i class="d-anim"></i></span>
+        it3d
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="shapeit.html">ShapeIt Docs</a>
+        <a class="active-anim" href="animit.html">AnimIt Docs</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="docs-hero anim">
+  <div class="wrap">
+    <span class="badge anim">AnimIt Documentation</span>
+    <h1>Rigging, Skinning &amp; Animation Studio</h1>
+    <p>
+      AnimIt takes any static 3D model through a connected 4-stage pipeline—from automatic orientation and mesh health checks
+      to modular humanoid and animal rigs, seam-driven skinning, layered keyframe animation, physics, wall parkour, lip sync, facial mocap, and export.
+    </p>
+  </div>
+</section>
+
+<main class="wrap docs-layout">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">AnimIt Guide</div>
+    <ul>
+      <li><a href="#pipeline">1. Studio &amp; 4-Stage Pipeline</a></li>
+      <li><a href="#model">2. Model Import &amp; Health</a></li>
+      <li><a href="#rigging">3. Rigging &amp; Auto-Fit</a></li>
+      <li><a href="#skinning">4. Seams, Weights &amp; Clothes</a></li>
+      <li><a href="#posing">5. Posing &amp; 2D Controllers</a></li>
+      <li><a href="#timeline">6. Timeline, Paths &amp; Feel</a></li>
+      <li><a href="#physics-walls">7. Physics, Props &amp; Wall Moves</a></li>
+      <li><a href="#audio-mocap">8. Lip Sync, Face Mocap &amp; Ref</a></li>
+      <li><a href="#export-shortcuts">9. Export &amp; Shortcuts</a></li>
+    </ul>
+  </aside>
+
+  <article class="docs-content">
+    <section id="pipeline">
+      <h2>1. Studio &amp; 4-Stage Pipeline</h2>
+      <p>
+        AnimIt uses a dockable dark-studio interface with a <strong>Scene Outliner</strong> (left), 4× MSAA <strong>3D Viewport</strong> (center, with studio 3-point lighting, infinite ground grid, and 3D axis compass), <strong>Inspector</strong> (right), and a context-aware bottom strip (<strong>Test Pose Strip</strong> in Rigging &amp; Skinning; <strong>Timeline</strong> in Animation). Additional windows under <code>Windows</code> include <strong>Layers</strong>, <strong>Checklist</strong>, <strong>Clothes</strong>, and <strong>Reference</strong>.
+      </p>
+      <ol>
+        <li><strong>Model:</strong> Auto-orientation, mesh diagnostics, non-destructive fixes, and base body / outfit envelope detection.</li>
+        <li><strong>Rigging (<code>Rig</code> | <code>Face Rig</code>):</strong> Humanoid or animal rig templates, mesh-based auto-fit, modular extras, jiggle bones, and facial point rigs.</li>
+        <li><strong>Skinning (<code>Seams</code> | <code>Weight Painting</code>):</strong> Surface-sliced seam outlines, automatic weights, Dual Quaternion/Linear blending, tablet weight painting, and armor/clothing attachments.</li>
+        <li><strong>Animation (<code>Posing</code> | <code>Controllers</code> | <code>Physics</code> | <code>Lip Sync</code> | <code>Face Mocap</code>):</strong> Direct skin-grab posing, 2D controller boards, layered timeline, footsteps/animal paths, wall parkour, ragdoll physics, sound lip sync, and webcam/video face mocap.</li>
+      </ol>
+      <p>
+        Jumping directly to a later stage automatically applies or unlocks intermediate stages. Camera Bookmarks (<kbd>Ctrl+1</kbd>–<kbd>Ctrl+9</kbd> to store, <kbd>1</kbd>–<kbd>9</kbd> for eased recall) are saved inside your project.
+      </p>
+    </section>
+
+    <section id="model">
+      <h2>2. Model Import &amp; Health Check</h2>
+      <p>
+        Import <code>.fbx</code>, <code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, or <code>.stl</code> via <code>File &gt; Import 3D Model...</code> (<kbd>Ctrl+O</kbd>), drag-and-drop onto the window, or command-line argument.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-1.jpg">
+          <img src="img/animit-1.jpg" width="1600" height="900" alt="AnimIt Model stage showing Orientation OK, Mesh Health Checklist, Place on Ground, and Normalize to 2m">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>The Model stage checks orientation, scale, ground contact, and mesh geometry before rigging begins.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Auto-Orientation Preflight:</strong> Detects file Up and Front axes (AnimIt uses <code>+Y</code> Up, <code>+Z</code> Front, <code>+X</code> Character Left) and applies an exact signed axis permutation with zero floating-point drift, plus manual override buttons (<code>Turn 180</code>, <code>Auto-Detect</code>, <code>Reset to File</code>).</li>
+        <li><strong>Mesh Health Check:</strong> Welds vertices by position so UV/normal splits aren't false positives, flagging open edges (holes/borders), non-manifold edges, flipped winding, zero-area triangles, inside-out shells, loose debris, unusual scale, or floating offsets—highlighted directly in 3D and listed in the <strong>Checklist</strong>.</li>
+        <li><strong>Non-Destructive Fixes:</strong> One-click <strong>Remove Debris</strong>, <strong>Fix Face Winding</strong>, <strong>Place on Ground</strong>, and <strong>Normalize to 2 m</strong>. Fixes replay on project reload and can be reverted via <strong>Restore Original Mesh</strong>.</li>
+        <li><strong>Base Mesh &amp; Outfit Envelope:</strong> Auto-detects body submeshes vs. clothes/accessories (with per-submesh modes: <em>Auto, Follow body, Rigid, Static</em>). For clothed characters without an underlying body mesh, enable <strong>Rig the outfit as one body</strong> to generate a voxelized surface-nets envelope so layered garments move cohesively.</li>
+      </ul>
+    </section>
+
+    <section id="rigging">
+      <h2>3. Rigging &amp; Auto-Fit</h2>
+      <p>
+        AnimIt analyzes your mesh via cross-section slicing, surface-graph tracing, geodesic finger/toe tracing, and quad edge loops to fit a complete skeleton automatically—and flags any low-confidence joint as a coral dot in the Checklist until you inspect or drag it.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-2.jpg">
+          <img src="img/animit-2.jpg" width="1600" height="900" alt="AnimIt Rigging stage showing 106-dot fitted skeleton, Jiggle Bones controls, and Test Poses strip">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Drag any yellow joint dot with Mirror X symmetry, extrude Jiggle Bones directly from the skin, or test deformations immediately on the Test Pose Strip.</figcaption>
+      </figure>
+
+      <div class="doc-grid-2">
+        <div class="doc-card">
+          <h4>Humanoid Templates &amp; Presets</h4>
+          <p>Standard A-pose skeleton with articulated fingers (0–5, 2–3 segments + optional thumb metacarpal), toes (0–5), <strong>Standard</strong> or <strong>Digitigrade</strong> (double-knee) legs, plus optional <strong>Tail</strong>, <strong>Animal Ears</strong> (Wolf/Cat/Rabbit), <strong>Horns</strong>, and <strong>Wings</strong>. Quick presets: <em>Simple, Human Detailed, Werewolf, Anthro Fox, Demon</em>.</p>
+        </div>
+        <div class="doc-card">
+          <h4>6 Animal Rig Groups</h4>
+          <p><strong>Quadruped</strong> (Plantigrade, Digitigrade, or Unguligrade hoofed legs; dog/cat, horse, pig, rodent, lizard presets), <strong>Bird</strong> (wings + 0–10 flight feather fan bones), <strong>Fish</strong> (segmented body + fins), <strong>Serpent</strong>, <strong>Arthropod</strong> (2–6 leg pairs + optional pincers), and <strong>Cephalopod</strong> (1–6 tentacle pairs + mantle).</p>
+        </div>
+        <div class="doc-card">
+          <h4>Face Rig &amp; Advanced Face Rig</h4>
+          <p>Configurable facial point rig for brows, eyelids, eye centers/corners, nose, and lips, plus rigid mesh assignment for Eyeballs and Teeth. <strong>Advanced Face Rig</strong> adds brow furrow, nose bridge, cheeks, nasolabial folds, chin, and tongue—with <em>Snap to Skin</em> and per-point influence radius.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Jiggle Bones &amp; Borrow Rig</h4>
+          <p>Click the skin in <code>Rigging &gt; Rig &gt; Jiggle Bones</code> to extrude 1- or 2-bone chains (Centered or Mirror X) for bellies, chests, cheeks, or chins—automatically weighted, simulated in Physics, and exported as real bones. Use <strong>Borrow Rig / Borrow Corrections</strong> to copy placement between similar characters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skinning">
+      <h2>4. Seams, Weights &amp; Clothes</h2>
+      <p>
+        Instead of fighting noisy heat-diffusion weights, AnimIt slices editable orange <strong>Seam Outlines</strong> along the mesh surface at every joint to segment the body cleanly, then computes UV-seam-welded skin weights automatically.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-3.jpg">
+          <img src="img/animit-3.jpg" width="1600" height="900" alt="AnimIt Skinning Seams stage with orange surface-sliced outlines and color-coded bone regions">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Seam outlines split the mesh into color-coded bone parts. Slide or tilt outlines along the surface, or toggle joints off to make them seamless/merged.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Volume Preservation &amp; Correctives:</strong> Per-bone skinning modes (<em>Default, Linear, Dual Quaternion</em>)—Dual Quaternion preserves volume on twists and fades smoothly to Linear on wide swings (55°–115°)—paired with per-joint corrective bulge/crease controls.</li>
+        <li><strong>3D Weight Painting with Pen Pressure:</strong> Paint <strong>Belongs To</strong> (Add), <strong>Take Away</strong> (Subtract, toggle with <kbd>X</kbd>), and <strong>Soften</strong> (hold <kbd>Shift</kbd>) directly on the mesh with <kbd>[</kbd>/<kbd>]</kbd> brush sizing, <strong>Mirror X</strong>, and graphics tablet pen pressure/eraser support (Windows Ink / Linux XInput2).</li>
+        <li><strong>Live Test Pose Strip &amp; Stretch Map:</strong> Click through 21 humanoid / 23 quadruped / 8 arthropod extreme poses right under the viewport to score skin tearing (&gt;3× stretched edges) and paint weights directly on bent joints.</li>
+        <li><strong>Clothes, Armor &amp; Held Items (<code>Windows &gt; Clothes</code>):</strong> Import additional garments, armor plates, or weapons/shields onto a rigged character. Clothes transfer weights from the body; Rigid/Armor gets dedicated bones with automatic 8-direction collision limits; Held Items attach cleanly to hands or forearms.</li>
+      </ul>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-4.jpg">
+          <img src="img/animit-4.jpg" width="1600" height="900" alt="AnimIt Weight Painting heatmap on character head with pen pressure controls and Test Pose Strip">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Weight Painting displays a live bone-influence heatmap with tablet pen pressure support and one-click Fix Stretch in This Pose.</figcaption>
+      </figure>
+    </section>
+
+    <section id="posing">
+      <h2>5. Posing &amp; 2D Controllers</h2>
+      <p>
+        In the <strong>Animation</strong> stage, click and drag directly on the character's deformed skin to pose—no separate IK/FK mode switch required. Use <kbd>W</kbd> for IK move, <kbd>E</kbd> for FK rotate, <kbd>R</kbd> for part scale, <kbd>Scroll</kbd> to swivel knees/elbows, <kbd>Q</kbd> to level a selected foot, and <kbd>T</kbd> to reset.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-5.jpg">
+          <img src="img/animit-5.jpg" width="1600" height="900" alt="AnimIt Key Lineup showing multiple posed keyframes side-by-side in 3D space">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Key Lineup spreads opaque copies of every keyframe side-by-side in 3D space—click and pose any key directly in place.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Pose Assist &amp; Squash/Stretch:</strong> Non-neural <strong>Pose Assist</strong> settles untouched parts (spine, chest, collarbones, head, counterbalance limbs) naturally as you drag a hand, foot, or hip while respecting pins. <strong>Squash &amp; Stretch</strong> scales along bone length with optional <em>Keep Volume</em> and <em>Stretchy Limbs</em>.</li>
+        <li><strong>2D Controller Boards (<code>Animation &gt; Controllers</code>):</strong> Interactive 2D pads for <strong>Body</strong>, <strong>Hands</strong> (finger curl/spread sliders and fist/grip presets), and <strong>Face</strong> (expression pads plus the <strong>Custom Blink</strong> editor for close/hold/open timing, interval, depth, and double-blink rate).</li>
+        <li><strong>Grounded Posing Physics:</strong> Toggle <strong>Grounded</strong> for floor contact, auto-pinned flat feet, and capsule self-collision, plus one-click <strong>Drop to Ground</strong>, <strong>Balance</strong> (centers mass over the support polygon), and <strong>Gravity Settle</strong>.</li>
+        <li><strong>Pose &amp; Animation Libraries:</strong> Built-in per-rig poses and 30+ ready-made animations (walks, runs, idles, flips, hits, drop-downs, get-ups, animal gaits, bird flaps) with hover preview, plus user-saved clips and masked copy/paste/mirror (<kbd>Ctrl+C</kbd>/<kbd>Ctrl+V</kbd>).</li>
+      </ul>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-6.jpg">
+          <img src="img/animit-6.jpg" width="1600" height="900" alt="AnimIt 2D Body Controller board in the Inspector alongside Walk Cycle timeline">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>2D Controller Boards for Body, Hands, and Face provide fast, repeatable controls right inside the Inspector.</figcaption>
+      </figure>
+    </section>
+
+    <section id="timeline">
+      <h2>6. Timeline, Paths &amp; Feel</h2>
+      <p>
+        Press <kbd>F</kbd> to key the active layer or <kbd>Shift+F</kbd> to key only the selected part. Stack override/additive layers in the <strong>Layers</strong> window with per-layer body-part masks, Solo, and keyed Opacity curves.
+      </p>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-7.jpg">
+          <img src="img/animit-7.jpg" width="1600" height="900" alt="AnimIt Layered Timeline showing Jitter and Stagger modifiers, audio waveform, Live Voice mic, and Lip Sync curve">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Stack masked layers, attach Jitter/Stagger/Overshoot/Ballistic modifiers to any in-between span, and align keys directly against audio waveforms and Lip Sync curves.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Interpolation &amp; Stretch Modifiers:</strong> Set spans to <strong>Smooth</strong> (Catmull-Rom), <strong>Linear</strong>, <strong>Step</strong>, or <strong>Hold</strong> with Bezier Ease In/Out, and stack procedural modifiers: <strong>Jitter</strong>, <strong>Stagger</strong> (chain delay outward or inward), <strong>Overshoot</strong>, and <strong>Ballistic</strong> (gravity arc).</li>
+        <li><strong>Loop, Cyclic &amp; Feel Automation:</strong> Use seamless <strong>Loop</strong> or <strong>Cyclic</strong> (auto-synced cycle keys with travel measurement and <strong>In-Place</strong> treadmill toggle for games). Layer non-destructive <strong>Feel</strong> over any clip: <strong>Exaggerate</strong> (-100% to +100%), <strong>Alive</strong> (breathing, blinks, eye darts, weight shift, head drift), and <strong>Moods</strong> (<em>Tired, Proud, Sneaky, Heavy</em>).</li>
+        <li><strong>3D Motion Paths &amp; Ghosting:</strong> Display trajectories for the selected joint plus up to 4 pinned joints. Drag key dots in 3D to re-pose via IK, or sculpt curves with the interactive <strong>Smooth Brush</strong>, <strong>Smooth Path</strong>, and <strong>Add Arc</strong>. Toggle red/blue <strong>Onion Skins</strong> or <strong>Key Lineup</strong>.</li>
+        <li><strong>Footsteps, Animal Paths &amp; Jumps:</strong> Draw Bezier ground paths or click footprints to generate a procedural walk/run on a <code>Steps</code> layer (humanoids) or quadruped walk/trot, serpent slither, and 3D fish swim paths. Create editable 3D cubic-Bezier <strong>Jumps</strong> from the timeline toolbar.</li>
+      </ul>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-8.jpg">
+          <img src="img/animit-8.jpg" width="1600" height="900" alt="AnimIt Step Edition with two characters walking along Bezier footprint paths and Feel/Mood controls">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Draw Bezier footprint paths for multiple characters in one scene—moving or retiming footprints regenerates hip bob, counter-twist, and arm swing automatically.</figcaption>
+      </figure>
+    </section>
+
+    <section id="physics-walls">
+      <h2>7. Physics, Props &amp; Wall Moves</h2>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-9.jpg">
+          <img src="img/animit-9.jpg" width="1600" height="900" alt="AnimIt Wall Moves parkour against an environment wall with Physics Layer settings and Jiggle controls">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Wall Moves chain Wall Runs, Wall Jumps, Climbs, and Ledge Grabs on environment geometry while the Physics Layer simulates muscles, balance, bounces, and jiggle.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Physics Layer &amp; Auto Get-Up (<code>Animation &gt; Physics</code>):</strong> Simulates your animation as a muscle-driven ragdoll in <strong>Ground</strong>, <strong>Water</strong>, or <strong>Air</strong>—previewed beside the character as a green ghost or directly on the model, with one-click <strong>Bake to Keys</strong>. Key <em>Muscles, Looseness, Balance,</em> and <em>Bounce</em> over time, override per-bone stiffness, or restrict to <em>Chosen Parts Only</em> (such as tails or capes). When balance is lost, the character ragdoll-falls and automatically executes a matching face-up or face-down <strong>Get-Up</strong> animation.</li>
+        <li><strong>Jiggle &amp; Loose Cloth Lag:</strong> Tune <strong>Jiggle Bones</strong> (<em>Amount, Wobble, Settles</em>), click the skin to add <strong>Jiggle Spots</strong> (with Mirror X), or click <strong>Find Loose Cloth</strong> to add automatic trailing cloth lag to capes and skirts.</li>
+        <li><strong>Environment Objects, Contacts &amp; Keyed Props:</strong> Add primitive colliders (<strong>Ball</strong>, rounded <strong>Box</strong>, tapered <strong>Cylinder</strong>) for Grounded posing and Physics. Use the <strong>One-Click Contact Solver</strong> (<em>Sit On, Lean Against, Hand On Surface, Two-Handed Grip</em>), wrap tails/tentacles around objects, and key props with <em>Place, Hold,</em> and <em>LetGo</em> for ballistic throws and catches between characters.</li>
+        <li><strong>Wall Moves Parkour:</strong> Paint lines or click holds directly on environment objects to generate <strong>Wall Run</strong>, <strong>Wall Jump</strong>, <strong>Bounce Off</strong>, <strong>Climb</strong>, and <strong>Grab Ledge</strong> (with <em>Pull Up, Push Off, Drop,</em> or <em>Back Flip</em> endings) on a <code>Walls</code> layer, with editable Bezier arcs and Physics integration.</li>
+      </ul>
+    </section>
+
+    <section id="audio-mocap">
+      <h2>8. Lip Sync, Face Mocap &amp; Reference</h2>
+      <ul>
+        <li><strong>Sound Track &amp; Automatic Lip Sync (<code>Animation &gt; Lip Sync</code>):</strong> Load <code>.wav</code>, <code>.mp3</code>, or <code>.flac</code> files onto the timeline with waveform display and synced scrubbing. Acoustic analysis detects loudness, vowel formants ("ee" / "oo"), and consonants (<code>m/b/p</code> lip closure, <code>f/v</code> lip-to-teeth) to key a <code>Lip Sync</code> layer—with <em>Open, Sensitivity, Smooth, Shapes, Lead,</em> and <em>Consonants</em> controls.</li>
+        <li><strong>Live Microphone Input:</strong> Preview live mic-driven lip sync in real time or record WAV voice tracks directly into your animation with noise suppression and volume gate controls.</li>
+        <li><strong>Face Motion Capture (<code>Animation &gt; Face Mocap</code>):</strong> Capture facial performance from a <strong>live webcam</strong> (Windows) or <strong>video file</strong> (Windows &amp; Linux) using pure-C++ patch matching and sub-pixel optical flow calibrated via 9 (standard) or 13 (Advanced Face Rig) landmarks. Keys head/neck rotation, gaze, independent L/R blinks, brows, jaw, smile/frown, pucker, and advanced channels onto a <code>Face Capture</code> layer.</li>
+        <li><strong>Reference Window (<code>Windows &gt; Reference</code>):</strong> Multi-tab viewer for images, animated GIFs, and videos (plus clipboard paste) with zoom/pan, flip, grayscale, <strong>Follow Timeline</strong> sync, viewport overlay, and world-space orthographic turnaround views.</li>
+      </ul>
+    </section>
+
+    <section id="export-shortcuts">
+      <h2>9. Export &amp; Shortcuts</h2>
+
+      <figure class="doc-figure">
+        <a class="shot-frame" href="img/animit-10.jpg">
+          <img src="img/animit-10.jpg" width="1600" height="900" alt="AnimIt Send to Blender dialog with animation options and two characters throwing a ball">
+          <span class="shot-zoom-hint">Click to zoom</span>
+        </a>
+        <figcaption>Send to Blender automatically constructs a full IK/FK control rig and transfers one clip, all clips with timeline markers, or the current pose.</figcaption>
+      </figure>
+
+      <div class="doc-grid-2">
+        <div class="doc-card">
+          <h4>Send to Blender</h4>
+          <p>Exports <code>.glb</code> + <code>.rig.json</code> and launches Blender to build a full <strong>Control Rig</strong> (IK/FK limbs, pole targets, foot roll/bank, finger sliders/fist, eye aim, and an <code>Animit</code> sidebar panel with IK↔FK snapping) with optional baking of Physics, Steps, Walls, Lip Sync, and Feel.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Native Binary FBX 7.4 (<code>.fbx</code>)</h4>
+          <p>Zero-dependency C++ binary FBX exporter supporting <em>Entire Model, Selected Parts,</em> or <em>Skeleton Only</em>, LimbNode hierarchy, Skin/Cluster deformers, BindPose, embedded PNG textures, baked AnimationStacks, and environment props.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Binary glTF 2.0 (<code>.glb</code>, <kbd>Ctrl+E</kbd>)</h4>
+          <p>Exports mesh, bind-pose skeleton, skin weights, materials, embedded textures, optional baked animations, and environment objects/props.</p>
+        </div>
+        <div class="doc-card">
+          <h4>Cascadeur &amp; Native <code>.animit</code></h4>
+          <p>Exports real-world-scaled FBX formatted for Cascadeur Quick Rigging (Mixamo humanoid, Quadruped, or custom <code>.qrigcasc</code>). Native <code>.animit</code> projects save everything atomically. Available on <strong>Windows</strong> and <strong>Linux</strong>.</p>
+        </div>
+      </div>
+
+      <h3>Quick Keyboard Reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Shortcut</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Import 3D Model / Export GLB</td><td><kbd>Ctrl+O</kbd> · <kbd>Ctrl+E</kbd></td></tr>
+            <tr><td>Undo / Redo / Copy / Paste Pose</td><td><kbd>Ctrl+Z</kbd> · <kbd>Ctrl+Y</kbd> · <kbd>Ctrl+C</kbd> · <kbd>Ctrl+V</kbd></td></tr>
+            <tr><td>Orbit / Pan / Zoom</td><td>Right-Drag (or <kbd>Alt+Left</kbd>) · Middle-Drag (or <kbd>Shift+Right</kbd>) · Scroll</td></tr>
+            <tr><td>Move / Rotate / Scale Gizmo (Snap)</td><td><kbd>W</kbd> · <kbd>E</kbd> · <kbd>R</kbd> (hold <kbd>Ctrl</kbd> to snap)</td></tr>
+            <tr><td>Camera Bookmarks (Store / Recall)</td><td><kbd>Ctrl+1</kbd>–<kbd>Ctrl+9</kbd> · <kbd>1</kbd>–<kbd>9</kbd></td></tr>
+            <tr><td>Rigging: Select All Joints / Swing Chain</td><td><kbd>A</kbd> · <kbd>E</kbd></td></tr>
+            <tr><td>Weight Painting: Add↔Subtract / Soften / Size</td><td><kbd>X</kbd> · Hold <kbd>Shift</kbd> · <kbd>[</kbd> / <kbd>]</kbd></td></tr>
+            <tr><td>Animation: Key Active Layer / Key Part Only</td><td><kbd>F</kbd> · <kbd>Shift+F</kbd></td></tr>
+            <tr><td>Posing: Swivel Knee/Elbow / Level Foot / Reset</td><td>Scroll · <kbd>Q</kbd> · <kbd>T</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>it3d · AnimIt Documentation</div>
+    <div class="footer-links">
+      <a href="index.html">Overview</a>
+      <a href="shapeit.html">ShapeIt Docs</a>
+      <a href="animit.html">AnimIt Docs</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
